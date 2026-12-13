@@ -26,7 +26,8 @@ function simpan_lampiran(int $idSurat, array $files): array
 {
     $errors = [];
     if (empty($files['name']) || !is_array($files['name'])) return $errors;
-    $dir = BASE_PATH . '/storage/uploads';
+    $dir = env('UPLOAD_DIR') ?: BASE_PATH . '/storage/uploads';
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true)) $dir = sys_get_temp_dir() . '/arsip-uploads';
     if (!is_dir($dir)) mkdir($dir, 0775, true);
     $mimeOk = ['application/pdf'=>'pdf','image/jpeg'=>'jpg','image/png'=>'png'];
     foreach ($files['name'] as $i => $nama) {
