@@ -1,0 +1,5 @@
+# Untuk Apache/XAMPP bila document root menunjuk folder proyek:
+# arahkan semua request ke public/
+RewriteEngine On
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]
