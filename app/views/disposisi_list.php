@@ -29,7 +29,7 @@ $tabCls=fn($t)=>$tab===$t?'px-4 min-h-11 inline-flex items-center rounded-full b
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-8 bg-card border border-border rounded-md p-5 lg:p-6">
+    <div class="lg:col-span-8 min-w-0 bg-card border border-border rounded-md p-5 lg:p-6">
       <?php if (!$disposisiList): ?>
       <div class="flex flex-col items-center gap-2 py-12 text-center">
         <span class="material-symbols-outlined text-display-lg text-muted">assignment_turned_in</span>
@@ -53,7 +53,7 @@ $tabCls=fn($t)=>$tab===$t?'px-4 min-h-11 inline-flex items-center rounded-full b
               <td class="py-3 pr-4"><?= e(LABEL_INSTRUKSI[$d['instruksi']] ?? $d['instruksi']) ?></td>
               <td class="py-3 pr-4 whitespace-nowrap <?= $d['batas_waktu'] && $d['batas_waktu']<date('Y-m-d') && $d['status_tindak_lanjut']!=='selesai' ? 'text-error font-label':'' ?>"><?= e(tgl_id($d['batas_waktu'])) ?></td>
               <td class="py-3 pr-4"><?= badge_tindak($d) ?></td>
-              <td class="py-3"><a href="<?= e(url('/disposisi?tab='.$tab.'&detail='.$d['id_disposisi'])) ?>" class="min-h-11 px-4 inline-flex items-center rounded border border-border-strong font-label">Buka</a></td>
+              <td class="py-3"><a href="<?= e(url('/disposisi?tab='.$tab.'&detail='.$d['id_disposisi']).'#detail-disposisi') ?>" class="min-h-11 px-4 inline-flex items-center rounded border border-border-strong font-label">Buka</a></td>
             </tr>
           <?php endforeach; ?>
           </tbody>
@@ -61,7 +61,7 @@ $tabCls=fn($t)=>$tab===$t?'px-4 min-h-11 inline-flex items-center rounded-full b
       </div>
       <div class="lg:hidden flex flex-col divide-y divide-border">
         <?php foreach ($disposisiList as $d): ?>
-        <a href="<?= e(url('/disposisi?tab='.$tab.'&detail='.$d['id_disposisi'])) ?>" class="py-3 flex items-start justify-between gap-3">
+        <a href="<?= e(url('/disposisi?tab='.$tab.'&detail='.$d['id_disposisi']).'#detail-disposisi') ?>" class="py-3 flex items-start justify-between gap-3">
           <span class="flex flex-col gap-1 min-w-0">
             <span class="font-label text-title-md"><?= e($d['perihal']) ?></span>
             <?= badge_tindak($d) ?>
@@ -77,7 +77,7 @@ $tabCls=fn($t)=>$tab===$t?'px-4 min-h-11 inline-flex items-center rounded-full b
       <?php endif; ?>
     </div>
 
-    <div class="lg:col-span-4 bg-card border border-border rounded-md p-5 lg:p-6 flex flex-col gap-4">
+    <div id="detail-disposisi" class="lg:col-span-4 min-w-0 scroll-mt-24 bg-card border border-border rounded-md p-5 lg:p-6 flex flex-col gap-4">
       <?php if (!$detail): ?>
       <h3 class="font-headline text-title-lg">Detail Disposisi</h3>
       <p class="text-body-md text-muted">Pilih disposisi untuk melihat instruksi dan memperbarui status tindak lanjut.</p>
