@@ -73,12 +73,12 @@ $navCls = fn($key) => ($aktif ?? '') === $key
       <?php foreach (flashes() as [$type,$msg]): ?>
         <?php if ($type === 'sukses'): ?>
         <div class="flex items-start gap-3 bg-status-selesai-bg text-status-selesai-text border border-border rounded-md p-4" role="status">
-          <span class="material-symbols-outlined">check_circle</span><p class="text-body-md flex-1"><?= e($msg) ?></p>
+          <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.6-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg><p class="text-body-md flex-1"><?= e($msg) ?></p>
           <button type="button" onclick="this.parentElement.remove()" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
         </div>
         <?php else: ?>
         <div class="flex items-start gap-3 bg-error-container text-on-error-container border border-border rounded-md p-4" role="alert">
-          <span class="material-symbols-outlined">error</span><p class="text-body-md flex-1"><?= e($msg) ?></p>
+          <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg><p class="text-body-md flex-1"><?= e($msg) ?></p>
           <button type="button" onclick="this.parentElement.remove()" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
         </div>
         <?php endif; ?>
