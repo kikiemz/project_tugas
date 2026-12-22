@@ -89,12 +89,25 @@
           <?php else: ?>
           <ul class="flex flex-col gap-2">
             <?php foreach ($lampiranList as $l): ?>
-            <li class="flex items-center justify-between gap-3 border border-border rounded-md p-3">
-              <span class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-primary">description</span>
-                <span class="min-w-0"><span class="block truncate text-body-md"><?= e($l['nama_file']) ?></span>
-                <span class="text-body-sm text-muted"><?= number_format($l['ukuran_kb']/1024,1,',','.') ?> MB • <?= e(tgl_waktu_id($l['tgl_upload'])) ?></span></span></span>
-              <a href="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh')) ?>" class="inline-flex items-center gap-2 min-h-11 px-4 rounded border border-border-strong font-label shrink-0">
-                <span class="material-symbols-outlined text-title-lg">download</span>Unduh Scan</a>
+            <li class="border border-border rounded-md p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-primary">description</span>
+                  <span class="min-w-0"><span class="block truncate text-body-md"><?= e($l['nama_file']) ?></span>
+                  <span class="text-body-sm text-muted"><?= number_format($l['ukuran_kb']/1024,1,',','.') ?> MB • <?= e(tgl_waktu_id($l['tgl_upload'])) ?></span></span></span>
+                <span class="flex gap-2 shrink-0">
+                  <a href="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh?inline=1')) ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-11 px-4 rounded bg-primary text-on-primary font-label">
+                    <span class="material-symbols-outlined text-title-lg">visibility</span>Lihat</a>
+                  <a href="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh')) ?>" class="inline-flex items-center gap-2 min-h-11 px-4 rounded border border-border-strong font-label">
+                    <span class="material-symbols-outlined text-title-lg">download</span>Unduh</a>
+                </span>
+              </div>
+              <?php if (str_starts_with($l['tipe_file'], 'image/')): ?>
+              <a href="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh?inline=1')) ?>" target="_blank" rel="noopener" class="block">
+                <img src="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh?inline=1')) ?>" alt="Scan dokumen <?= e($l['nama_file']) ?>" class="w-full max-h-[32rem] object-contain rounded border border-border bg-surface">
+              </a>
+              <?php elseif ($l['tipe_file'] === 'application/pdf'): ?>
+              <iframe src="<?= e(url('/lampiran/'.$l['id_lampiran'].'/unduh?inline=1')) ?>" title="Scan dokumen <?= e($l['nama_file']) ?>" class="w-full h-[32rem] rounded border border-border bg-surface"></iframe>
+              <?php endif; ?>
             </li>
             <?php endforeach; ?>
           </ul>

@@ -129,10 +129,22 @@ const toggle=document.getElementById('teruskan-toggle');
 toggle?.addEventListener('change',()=>document.getElementById('teruskan-fields').classList.toggle('hidden',!toggle.checked));
 const input=document.getElementById('lampiran-input'),list=document.getElementById('lampiran-list'),dz=document.getElementById('dropzone');
 function tampilFile(){list.innerHTML='';[...input.files].forEach(f=>{const li=document.createElement('li');
-  li.className='flex items-center justify-between gap-3 border border-border rounded p-3';
-  li.innerHTML='<span class="text-body-md"></span><span class="text-body-sm text-muted"></span>';
-  li.children[0].textContent=f.name;
-  li.children[1].textContent=(f.size/1048576).toFixed(1).replace('.',',')+' MB • Siap diunggah';
+  li.className='border border-border rounded p-3 flex flex-col gap-3';
+  const head=document.createElement('div');
+  head.className='flex items-center justify-between gap-3';
+  head.innerHTML='<span class="text-body-md"></span><span class="text-body-sm text-muted"></span>';
+  head.children[0].textContent=f.name;
+  head.children[1].textContent=(f.size/1048576).toFixed(1).replace('.',',')+' MB • Siap diunggah';
+  li.appendChild(head);
+  const url=URL.createObjectURL(f);
+  if(f.type.startsWith('image/')){const img=document.createElement('img');
+    img.src=url;img.alt='Pratinjau scan '+f.name;
+    img.className='w-full max-h-96 object-contain rounded border border-border bg-surface';
+    li.appendChild(img);}
+  else if(f.type==='application/pdf'){const frame=document.createElement('iframe');
+    frame.src=url;frame.title='Pratinjau scan '+f.name;
+    frame.className='w-full h-96 rounded border border-border bg-surface';
+    li.appendChild(frame);}
   list.appendChild(li);});}
 input?.addEventListener('change',tampilFile);
 ['dragover','dragleave','drop'].forEach(ev=>dz?.addEventListener(ev,e=>{e.preventDefault();dz.classList.toggle('border-primary',ev==='dragover');

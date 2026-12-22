@@ -283,10 +283,18 @@ function c_lampiran_unduh(int $id): void
 {
     require_login();
     $l = q1('SELECT * FROM lampiran WHERE id_lampiran = ?', [$id]);
-    $path = $l ? BASE_PATH . '/storage/uploads/' . basename($l['path_file']) : null;
-    if (!$l || !is_file($path)) { http_response_code(404); exit('Lampiran tidak ditemukan.'); }
+    $path = null;
+    if ($l) {
+        $dirs = array_filter([env('UPLOAD_DIR'), BASE_PATH . '/storage/uploads', sys_get_temp_dir() . '/arsip-uploads']);
+        foreach ($dirs as $dir) {
+            $candidate = rtrim($dir, '/') . '/' . basename($l['path_file']);
+            if (is_file($candidate)) { $path = $candidate; break; }
+        }
+    }
+    if (!$l || !$path) { http_response_code(404); exit('Lampiran tidak ditemukan.'); }
+    $inline = isset($_GET['inline']);
     header('Content-Type: ' . $l['tipe_file']);
-    header('Content-Disposition: attachment; filename="' . basename($l['nama_file']) . '"');
+    header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . basename($l['nama_file']) . '"');
     header('Content-Length: ' . filesize($path));
     readfile($path); exit;
 }
